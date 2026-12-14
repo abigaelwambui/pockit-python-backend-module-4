@@ -10,17 +10,6 @@ class Store:
         self.website = website
 
 
-    def vouchers(self):
-        all_vouchers = []
-        for voucher in Voucher.all_vouchers:
-            if voucher.store == self:
-                all_vouchers.append(voucher)
-                
-        return all_vouchers
-
-    def assign_voucher(self, voucher):
-        voucher.store = self
-
 
     @property
     def name(self):
