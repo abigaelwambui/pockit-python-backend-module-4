@@ -8,6 +8,7 @@ class Store:
         self.type = type
         self.imageUrl = imageUrl
         self.website = website
+        self.product = []
 
     @property
     def name(self):
