@@ -9,7 +9,9 @@ class Product:
         self.image_url = image_url
         self.price = price
         self.last_checked = last_checked
+        self.has_has_discount = False
         self.store = [] #To carry all the stores the product
+    
 
     @property
     def barcode(self): #Get the barcode as a property
@@ -19,6 +21,9 @@ class Product:
     def add_store(self, store):
         self.store.append(store)
         store.add_product.append(self)
+
+
+
 
 
 
