@@ -9,11 +9,20 @@ class Store:
         self.imageUrl = imageUrl
         self.website = website
 
-
-
     @property
     def name(self):
         return self.name
+
+    def vouchers(self):
+        all_vouchers = []
+        for voucher in Voucher.all_vouchers:
+            if voucher.store == self:
+                all_vouchers.append(voucher)
+                
+        return all_vouchers
+
+    def assign_voucher(self, voucher):
+        voucher.store = self
     
 
 

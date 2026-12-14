@@ -11,3 +11,15 @@ class Voucher:
         self.is_available = is_available
         self.store = None
         Voucher.all_vouchers.append(self)
+
+    @property
+    def store(self):
+        return self.store
+
+    @store.setter
+    def store(self, value):
+        self.store = value
+
+    @property
+    def code(self):
+        return self.__code
