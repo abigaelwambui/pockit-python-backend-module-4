@@ -24,6 +24,9 @@ class Store:
 
     def assign_voucher(self, voucher):
         voucher.store = self
+
+    def add_product(self, product):
+        self.product.append(product)
     
 
 
