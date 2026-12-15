@@ -37,6 +37,17 @@ def add_product(name, brand, category, size, barcode, image_url, price, last_che
     print("Product added successfully")
 
 # add_product("Cooking oil","Rina", "Groceries", "5 litres", "56790-0", "https://example.com", "1800", "12-11-2026")
+
+#Adding discount
+def add_discount(name, new_price, discount_amount, discount_percentage):
+    if name in products:
+        name.has_discount = True
+        name.new_price = new_price
+        name.discount_amount = discount_amount
+        name.discount_percentage = discount_percentage
+        print("Product updated successfully")
+
+    print("Product cannot be found")
+
+
     
-
-

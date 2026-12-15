@@ -9,8 +9,14 @@ class Product:
         self.image_url = image_url
         self.price = price
         self.last_checked = last_checked
-        self.has_has_discount = False
+        self.has_discount = False
+        self.new_price = None
+        self.discount_amount = None
+        self.discount_percentage = None
+
         self.store = [] #To carry all the stores the product
+
+        
     
 
     @property
