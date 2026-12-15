@@ -2,38 +2,52 @@ from products import Product
 from stores import Store
 from vouchers import Voucher
 from coupon import Coupon
+from user import User
+
+
+#Adding a admin:
+def add_admin(email, password):
+    admin  = User(email, password)
+    admin.save_user()
+
+    print(f"Welcome to Pockit {admin}")
 
 
 #Adding a store:
 stores = []
 def add_store(name, type, image_url, website):
-    name = Store(name, type, image_url, website)
+    store = Store(name, type, image_url, website)
+    store.save_store()
 
-    stores.append(name)
-    name.save_store()
-
-    print("Store added successfully!")
+    print(f"{store.name} added successfully!")
 
 
 
 #Adding products
 products = []
 def add_product(name, brand, category, size, barcode, image_url, price, last_checked):
-    name = Product(name, brand, category, size, barcode, image_url, price, last_checked)
-    products.append(name)
+    product = Product(name, brand, category, size, barcode, image_url, price, last_checked)
+    product.save_product()
 
-    print("Product added successfully")
+    print(f"{product} added successfully")
 
 
 #Add a Voucher
 def add_voucher(code, discount_value, expiry_date, description, redemption_method):
-    code = Voucher(code, discount_value, expiry_date, description, redemption_method)
+    voucher = Voucher(code, discount_value, expiry_date, description, redemption_method)
+    voucher.save_voucher()
+
+    print("Voucher added successfully!")
+
 
 
 
 #Add a Coupon
 def add_coupon(code, discount_value, expiry_date, minimum_spend):
-    code = Coupon(code, discount_value, expiry_date, minimum_spend)
+    coupon = Coupon(code, discount_value, expiry_date, minimum_spend)
+    coupon.save_coupon()
+
+    print("Coupon added successfully!")    
 
 
 
