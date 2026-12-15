@@ -1,4 +1,3 @@
-from stores import Store
 from data.db_logic import save_data
 
 #Products Class

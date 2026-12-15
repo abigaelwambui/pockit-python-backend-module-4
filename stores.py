@@ -1,7 +1,7 @@
 #import vouchers
 from vouchers import Voucher
 from coupon import Coupon
-from data.db_logic import save_data
+import data.db_logic
 
 #Stores Class
 class Store:
@@ -42,7 +42,7 @@ class Store:
             "website": self.website
         }
 
-        save_data(new_store, "stores")
+        data.db_logic.save_data(new_store, "stores")
 
 
 store1 = Store("Naivas", "Supermarket", "https://example.com", "https://website.com")
