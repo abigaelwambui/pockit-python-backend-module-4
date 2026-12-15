@@ -9,8 +9,30 @@ url_pattern = r'^https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(/\S*)?$'
 
 #Validate user input
 def validate_input(input):
-    if len(input) <= 0 :
+    if len(input.strip()) <= 0 :
         raise ValueError ("Input cannot be empty!")
+    
+
+#Validate email
+def validate_email(email):
+    email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+
+    if not re.match(email_pattern, email):
+        print("Invalid email format.")
+
+
+#Validate password
+def validate_password(password):
+    password_pattern = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$'
+
+    if not re.match(password_pattern, password):
+        print("Invalid password format.")   
+
+
+#Authenticate user
+def authenticate_user(email, paswword):
+    pass
+
 
 #Check if store is already in the server
 def store_exists(name):
@@ -22,6 +44,7 @@ def store_exists(name):
     for store in data["stores"]:
         if store["name"].strip().lower() == name.strip().lower():
             raise ValueError("Store already exists")
+        
 
 #Check if store type exists
 def validate_store_type(type):
