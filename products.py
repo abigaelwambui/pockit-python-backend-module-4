@@ -2,6 +2,7 @@ from data.db_logic import save_data
 
 #Products Class
 class Product:
+    all_products = []
     def __init__(self, name, brand, category, size, barcode, image_url, price, last_checked):
         self.name = name
         self.brand = brand
@@ -14,7 +15,7 @@ class Product:
         self.has_discount = False
         self.new_price = None
         self.discount_amount = None
-        self.discount_percentage = None
+        Product.all_products.append(self)
 
         self.stores = [] #To carry all the stores the product
 

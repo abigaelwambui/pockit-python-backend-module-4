@@ -52,12 +52,13 @@ def add_coupon(code, discount_value, expiry_date, minimum_spend):
 
 
 #Update product
-def update_product(name, new_price, discount_amount, discount_percentage):
+def update_product(name, new_price, discount_amount):
+    
     if name in products:
         name.has_discount = True
         name.new_price = new_price
         name.discount_amount = discount_amount
-        name.discount_percentage = discount_percentage
+        
         print("Product updated successfully")
 
     print("Product cannot be found")

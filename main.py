@@ -199,13 +199,53 @@ def main():
                             try:
                                 print("Fill in voucher details.")
                                 voucher_code = input("Enter voucher code: ")
+                                validation.validate_input(voucher_code)
+
                                 voucher_value = input("Enter discount vale: ")
+                                validation.validate_input(voucher_value)
+
                                 voucher_expiry_date = input("Enter expiry date: ")
+                                validation.validate_input(voucher_expiry_date)
 
+                                description = input("Enter voucher description: ")
+                                validation.validate_input(description)
 
+                                redemption_method = input("Enter redemption method: ")
+                                validation.validate_input(redemption_method)
 
+                                utils.add_voucher(voucher_code, voucher_value, voucher_expiry_date, description, redemption_method)
 
-                
+                                break
+                            except ValueError as e:
+                                print(e)
+                    elif disc_choice == "2":
+                        while True:
+                            try:
+                                print("Fill in voucher details.")
+                                code = input("Enter voucher code: ")
+                                validation.validate_input(code)
+
+                                value = input("Enter discount vale: ")
+                                validation.validate_input(value)
+
+                                expiry_date = input("Enter expiry date: ")
+                                validation.validate_input(expiry_date)
+
+                                minimum_spend = input("Enter the minimum amount to spend: ")
+                                validation.validate_input(minimum_spend)
+
+                                utils.add_coupon(code, value, expiry_date, minimum_spend)
+
+                                break
+                            except ValueError as e:
+                                print(e)                        
+                elif choice == "4":
+                    print("Add a discount to the products.")
+
+                    while True:
+                        try:
+                            
+
                 elif choice == "5":
                     print("Exiting Pockiting, welcome again.")
                     break
