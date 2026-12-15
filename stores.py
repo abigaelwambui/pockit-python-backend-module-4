@@ -1,5 +1,5 @@
 #import vouchers
-from vouchers import Voucher
+from discount import Discount
 
 #Stores Class
 class Store:
@@ -10,16 +10,16 @@ class Store:
         self.website = website
         self.product = []
 
-    def vouchers(self):
-        all_vouchers = []
-        for voucher in Voucher.all_vouchers:
-            if voucher.store == self:
-                all_vouchers.append(voucher)
+    def discounts(self):
+        all_discounts = []
+        for discount in Discount.all_discounts:
+            if discount.store == self:
+                all_discounts.append(discount)
                 
-        return all_vouchers
+        return all_discounts
 
-    def assign_voucher(self, voucher):
-        voucher.store = self
+    def assign_discount(self, discount):
+        discount.store = self
 
     def add_product(self, product):
         self.product.append(product)

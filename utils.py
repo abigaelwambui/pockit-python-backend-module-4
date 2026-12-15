@@ -1,7 +1,7 @@
 from products import Product
 from stores import Store
 from vouchers import Voucher
-from discproduct import DiscountProduct
+from discount import DiscountProduct
 
 #Adding a store:
 stores = []
