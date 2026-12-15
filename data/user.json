@@ -1,0 +1,17 @@
+{
+  "users": [
+
+    {
+      "email": "abby@example.com",
+      "passWord": "123P@ssword",
+      "id": "2ogkkWuFsDA"
+    },
+
+    {
+      "email": "joy@email.com",
+      "passWord": "1Love!123",
+      "id": "js2AChYhy4E"
+    }
+  ]
+
+}

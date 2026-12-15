@@ -30,8 +30,15 @@ def validate_password(password):
 
 
 #Authenticate user
-def authenticate_user(email, paswword):
-    pass
+def authenticate_user(email, password):
+    db_path = Path("data/user.json")
+
+    with open (db_path, "r") as file:
+        data = json.load(file)
+
+    for user in data["users"]:
+        if user["email"] != email or user["password"] != password:
+            raise ValueError("Wrong email or password")
 
 
 #Check if store is already in the server

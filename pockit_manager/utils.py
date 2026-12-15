@@ -2,7 +2,6 @@ from products import Product
 from stores import Store
 from vouchers import Voucher
 from coupon import Coupon
-from pockit_manager import validation
 
 
 #Adding a store:

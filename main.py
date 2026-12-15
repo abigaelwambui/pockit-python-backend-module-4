@@ -3,9 +3,11 @@ from pockit_manager import utils, validation
 def main():
     while True:
         print("Welcome to Pockit! Please choose an option below")
-        answer = input("Are you an admin? (yes/no): ")
+        print("1. Admin")
+        print("2. Customer")
+        answer = input("Enter your choice (1/2): ")
 
-        if answer == "yes":
+        if answer == "1":
             print("1. Register your account.")
             print("2. Login")
             response = input("Enter your choice(1 or 2): ")
