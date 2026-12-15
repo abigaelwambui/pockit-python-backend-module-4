@@ -1,4 +1,5 @@
 from discount import Discount
+from data.db_logic import save_data
 
 #Voucher class- Child class of Discount
 class Voucher (Discount):
@@ -18,7 +19,16 @@ class Voucher (Discount):
     @store.setter
     def store(self, value):
         self._store = value
+    def save_voucher(self):
+        new_voucher = {
+            "code": self.code, 
+            "discount_value": self.discount_value, 
+            "expiry_date": self.expiry_date,
+            "description": self.description, 
+            "redemption_method": self.redemption_method
+        }
 
+        save_data(new_voucher, "vouchers")
     
 
 

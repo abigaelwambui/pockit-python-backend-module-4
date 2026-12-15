@@ -1,8 +1,7 @@
 #import vouchers
 from vouchers import Voucher
 from coupon import Coupon
-import json
-from pathlib import Path
+from data.db_logic import save_data
 
 #Stores Class
 class Store:
@@ -36,8 +35,19 @@ class Store:
         self.products.append(product)
 
     def save_store(self):
-        pass
-    
+        new_store = {
+            "name": self.name, 
+            "type": self.type, 
+            "image_url": self.image_url, 
+            "website": self.website
+        }
+
+        save_data(new_store, "stores")
+
+
+store1 = Store("Naivas", "Supermarket", "https://example.com", "https://website.com")
+store1.save_store()
+
     
 
 

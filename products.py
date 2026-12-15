@@ -1,4 +1,5 @@
 from stores import Store
+from data.db_logic import save_data
 
 #Products Class
 class Product:
@@ -30,6 +31,25 @@ class Product:
         self.stores.append(store)
         store.add_product(self)
 
+    
+#Save to db.json
+    def save_product(self):
+
+        new_product = {
+            "name": self.name, 
+            "brand": self.brand,
+            "category": self.category,
+            "size": self.size, 
+            "barcode": self.barcode,
+            "image_url": self.image_url, 
+            "price": self.price, 
+            "last_checked": self.last_checked
+        }
+
+        save_data(new_product, "products")
+
+product1 = Product("Cooking Oil", "Rina", "Groceries", "5 litres", "6161008472935", "https://imageexample.com", "1600", "12-06-2026")
+product1.save_product()
 
 
 

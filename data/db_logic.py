@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-def save_store(new_object, variable):
+def save_data(new_object, variable):
     db_path = Path("db.json")
 
     with open (db_path, "r") as file:
@@ -11,4 +11,6 @@ def save_store(new_object, variable):
 
     data[variable].append(new_object)
 
+    with open (db_path, "w") as file:
+        json.dump(data, file, indent=4)
 

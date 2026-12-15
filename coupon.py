@@ -1,4 +1,5 @@
 from discount import Discount
+from data.db_logic import save_data
 
 #Coupon - Child class of discount
 class Coupon(Discount):
@@ -17,4 +18,13 @@ class Coupon(Discount):
     def store(self, value):
         self._store = value
 
+    def save_coupon(self):
+        new_coupon = {
+            "code": self.code, 
+            "discount_value": self.discount_value, 
+            "expiry_date": self.expiry_date,
+            "minimum_spend": self.minimum_spend, 
+        }
+
+        save_data(new_coupon, "coupons")
  
