@@ -1,3 +1,5 @@
+from pockit_manager import utils
+
 def main():
     while True:
         print("Welcome to Pockit! Please choose an option below")
@@ -11,7 +13,13 @@ def main():
 
         try:
             if choice == "1":
-                None
+                print("Please fill in your store details below.")
+                name = input("Enter your store name: ")
+                type = input("Please enter your store type: ")
+                image_url = input("Please enter your store's image url: ")
+                website = input("Please enter your store's website: ")
+                utils.add_store(name, type, image_url, website)
+               
             elif choice == "6":
                 print("Exiting Pockiting, welcome again.")
                 break

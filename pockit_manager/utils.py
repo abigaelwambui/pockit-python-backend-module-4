@@ -1,18 +1,17 @@
-from classes.products import Product
-from classes.stores import Store
-from classes.vouchers import Voucher
-from classes.coupon import Coupon
+from products import Product
+from stores import Store
+from vouchers import Voucher
+from coupon import Coupon
 from pockit_manager import validation
+
 
 #Adding a store:
 stores = []
 def add_store(name, type, image_url, website):
     name = Store(name, type, image_url, website)
 
-    if validation.store_exists(name):
-        raise ValueError("Store already exists")
-
     stores.append(name)
+    name.save_store()
 
     print("Store added successfully!")
 

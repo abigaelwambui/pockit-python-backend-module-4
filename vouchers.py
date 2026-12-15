@@ -1,4 +1,4 @@
-from classes.discount import Discount
+from discount import Discount
 from data.db_logic import save_data
 
 #Voucher class- Child class of Discount
