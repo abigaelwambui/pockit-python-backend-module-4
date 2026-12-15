@@ -3,16 +3,12 @@ from vouchers import Voucher
 
 #Stores Class
 class Store:
-    def __init__(self, name, type, imageUrl, website):
+    def __init__(self, name, type, image_url, website):
         self.name = name
         self.type = type
-        self.imageUrl = imageUrl
+        self.image_url = image_url
         self.website = website
         self.product = []
-
-    @property
-    def name(self):
-        return self.name
 
     def vouchers(self):
         all_vouchers = []
