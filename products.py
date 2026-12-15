@@ -1,3 +1,5 @@
+from stores import Store
+
 #Products Class
 class Product:
     def __init__(self, name, brand, category, size, barcode, image_url, price, last_checked):
@@ -14,7 +16,7 @@ class Product:
         self.discount_amount = None
         self.discount_percentage = None
 
-        self.store = [] #To carry all the stores the product
+        self.stores = [] #To carry all the stores the product
 
         
     
@@ -25,8 +27,8 @@ class Product:
 
 #Many to many relationship with the store
     def add_store(self, store):
-        self.store.append(store)
-        store.add_product.append(self)
+        self.stores.append(store)
+        store.add_product(self)
 
 
 

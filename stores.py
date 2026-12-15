@@ -1,5 +1,8 @@
 #import vouchers
-from discount import Discount
+from vouchers import Voucher
+from coupon import Coupon
+import json
+from pathlib import Path
 
 #Stores Class
 class Store:
@@ -8,21 +11,33 @@ class Store:
         self.type = type
         self.image_url = image_url
         self.website = website
-        self.product = []
+        self.products = []
 
-    def discounts(self):
-        all_discounts = []
-        for discount in Discount.all_discounts:
-            if discount.store == self:
-                all_discounts.append(discount)
+    @property
+    def vouchers(self):
+        all_vouchers = []
+        for voucher in Voucher.all_vouchers:
+            if voucher.store == self:
+                all_vouchers.append(voucher)
                 
-        return all_discounts
+        return all_vouchers
 
-    def assign_discount(self, discount):
+    def add_voucher(self, discount):
         discount.store = self
 
+    @property
+    def coupons(self):
+        all_coupons = []
+        for coupon in Coupon :
+            if coupon.store == self:
+                all_coupons.append(self)
+
     def add_product(self, product):
-        self.product.append(product)
+        self.products.append(product)
+
+    def save_store(self):
+        pass
+    
     
 
 
