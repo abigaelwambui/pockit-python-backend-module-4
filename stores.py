@@ -5,12 +5,14 @@ import data.db_logic
 
 #Stores Class
 class Store:
+    all_stores = []
     def __init__(self, name, type, image_url, website):
         self.name = name
         self.type = type
         self.image_url = image_url
         self.website = website
         self.products = []
+        Store.all_stores.append(self)
 
     @property
     def vouchers(self):
@@ -21,8 +23,8 @@ class Store:
                 
         return all_vouchers
 
-    def add_voucher(self, discount):
-        discount.store = self
+    def add_voucher(self, voucher):
+        voucher.store = self
 
     @property
     def coupons(self):
@@ -30,6 +32,10 @@ class Store:
         for coupon in Coupon :
             if coupon.store == self:
                 all_coupons.append(self)
+        return all_coupons
+    
+    def add_coupon(self, coupon):
+        coupon.store = self
 
     def add_product(self, product):
         self.products.append(product)

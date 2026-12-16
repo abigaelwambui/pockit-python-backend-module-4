@@ -75,6 +75,16 @@ def validate_url(url):
         raise ValueError("Invalid url!")
 
 
+#Validate price
+def validate_price(price):
+    try:
+        if float(price) <= 0:
+            raise ValueError("Price must be greater than zero.")
+        
+    except ValueError:
+        raise ValueError ("Please enter a valid positive number.")
+
+
 #validate last checked
 def validate_last_checked(last_checked):
     if len(last_checked) <= 0:
