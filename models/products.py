@@ -1,9 +1,10 @@
 from data.db_logic import save_data
+from datetime import datetime
 
 #Products Class
 class Product:
     all_products = []
-    def __init__(self, name, brand, category, size, barcode, image_url, price, last_checked):
+    def __init__(self, name, brand, category, size, barcode, image_url, price):
         self.name = name
         self.brand = brand
         self.category = category
@@ -11,7 +12,7 @@ class Product:
         self.__barcode = barcode #Encapsulation for the barcode
         self.image_url = image_url
         self.price = price
-        self.last_checked = last_checked
+        self.last_checked = datetime.now().strftime("%d/%m/Y, %H:%M:%S")
         self.has_discount = False
         self.new_price = None
         self.discount_amount = None
@@ -43,7 +44,8 @@ class Product:
             "barcode": self.barcode,
             "image_url": self.image_url, 
             "price": self.price, 
-            "last_checked": self.last_checked
+            "last_checked": self.last_checked,
+            "stores": [store.name for store in self.stores]
         }
 
         save_data(new_product, "products")

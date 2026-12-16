@@ -11,18 +11,40 @@
             "type": "Electronics Store",
             "image_url": "https://hisense.com",
             "website": "https://hisense.com"
+        },
+        {
+            "name": "Jaza",
+            "type": "Supermarket",
+            "image_url": "https://jaza.com",
+            "website": "https://jaza.com"
         }
     ],
     "products": [
         {
             "name": "Milk",
+            "brand": "Ilara",
+            "category": "Food & Groceries",
+            "size": "500ml",
+            "barcode": "1234325678769",
+            "image_url": "https://mi.com",
+            "price": "95",
+            "last_checked": "1-03-2026",
+            "stores": [
+                "Naivas"
+            ]
+        },
+        {
+            "name": "Yoghurt",
             "brand": "Brookside",
             "category": "Food & Groceries",
-            "size": "500 ml",
-            "barcode": "1234567890123",
-            "image_url": "https://milk.com",
-            "price": "95",
-            "last_checked": "1-12-2026"
+            "size": "450g",
+            "barcode": "2637485960948",
+            "image_url": "https://yough.com",
+            "price": "150",
+            "last_checked": "16/12/Y, 13:52:01",
+            "stores": [
+                "Naivas"
+            ]
         }
     ],
     "vouchers": [

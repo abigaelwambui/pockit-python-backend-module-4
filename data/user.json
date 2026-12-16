@@ -12,6 +12,18 @@
         {
             "email": "cate@gmail.com",
             "password": "123CAte@"
+        },
+        {
+            "email": "lev@mail.com",
+            "password": "456PassWord!"
+        },
+        {
+            "email": "abby@min.com",
+            "password": "123!Pass"
+        },
+        {
+            "email": "naivas",
+            "password": "naivas@mail.com"
         }
     ]
 }

@@ -1,5 +1,6 @@
 from pockit_manager import utils
 from pockit_manager import validation
+from data.db_logic import load_stores_and_products
 
 def get_validated_input(prompt, *validators):
     while True:
@@ -66,9 +67,9 @@ def add_your_product(store_name):
     barcode = get_validated_input("Please enter the product barcode: ", validation.validate_input, validation.validate_barcode)
     image_url = get_validated_input("Please enter image_url: ", validation.validate_input, validation.validate_url)
     price = get_validated_input("Please enter product price: ", validation.validate_input, validation.validate_price)
-    last_checked = get_validated_input("Last checked: ", validation.validate_input, validation.validate_last_checked)
 
-    utils.add_product(store_name, name, brand, category, size, barcode, image_url, price, last_checked)
+
+    utils.add_product(store_name, name, brand, category, size, barcode, image_url, price)
     
 
 #add a discount
@@ -219,6 +220,7 @@ def customer_menu():
 
 
 def main():
+    load_stores_and_products()
     while True:
             print("Welcome to Pockit! Please choose an option below")
             print("1. Admin")

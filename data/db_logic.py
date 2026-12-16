@@ -37,9 +37,16 @@ def load_stores_and_products():
 
     #load products data
     for product_data in data["products"]:
-        Product(product_data["name"], product_data["brand"], product_data["category"], product_data["size"], product_data["barcode"], product_data["image_url"], product_data["price"], product_data["last_checked"])
-        
+        product = Product(product_data["name"], product_data["brand"], product_data["category"], product_data["size"], product_data["barcode"], product_data["image_url"], product_data["price"])
+
+
+        for store_name in product_data.get("stores", []):
+            for store in Store.all_stores:
+                if store.name.lower().strip() == store_name.lower().strip():
+                    product.add_store(store)
+                    break
     
+
 
 
 

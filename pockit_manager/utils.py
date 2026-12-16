@@ -3,9 +3,7 @@ from models.stores import Store
 from models.vouchers import Voucher
 from models.coupon import Coupon
 from models.user import User
-from pathlib import Path
-import json
-
+from datetime import datetime
 
 
 #Adding a admin:
@@ -29,14 +27,15 @@ def add_store(name, type, image_url, website):
 
 #Adding products
 products = []
-def add_product(store_name, name, brand, category, size, barcode, image_url, price, last_checked):
+def add_product(store_name, name, brand, category, size, barcode, image_url, price):
     store_found = False
  
     for store in Store.all_stores:
         if store.name.strip().lower() == store_name.strip().lower():
-            product = Product(name, brand, category, size, barcode, image_url, price, last_checked)
+            product = Product(name, brand, category, size, barcode, image_url, price)
+            product.add_store(store)
             product.save_product()
-            store.add_product(product)
+            
             print(f"{product.name} added successfully")
 
             store_found = True
@@ -44,7 +43,7 @@ def add_product(store_name, name, brand, category, size, barcode, image_url, pri
     if not store_found:
             raise ValueError("Couldn't find store")
     
-        
+   
 
 
 #Add a Voucher
@@ -54,8 +53,9 @@ def add_voucher(store_name, code, discount_value, expiry_date, description, rede
     for store in Store.all_stores:
         if store.name.strip().lower() == store_name.strip().lower():
             voucher = Voucher(code, discount_value, expiry_date, description, redemption_method)
+            voucher.set_store(store)
             voucher.save_voucher()
-            store.add_voucher(voucher)
+            
             print("Voucher added successfully!")
 
             store_found = True
@@ -75,8 +75,9 @@ def add_coupon(store_name, code, discount_value, expiry_date, minimum_spend):
     for store in Store.all_stores:
         if store.name.strip().lower() == store_name.strip().lower():
             coupon = Coupon(code, discount_value, expiry_date, minimum_spend)
+            coupon.set_store(store)
             coupon.save_coupon()
-
+            
             store.add_coupon(coupon)
             print("Coupon added successfully!")
 
@@ -98,48 +99,56 @@ def update_product(store_name, name, new_price, discount_amount):
     for store in Store.all_stores:
         if store.name.strip().lower() == store_name.strip().lower():
             store_found = True
-            
+
+            if len(store.products) == 0:
+                print("Sorry, no products to display at the moment")   
+                return
+                        
             for product in store.products:
+             
                 
                 if product.name == name:
+                    product_found = True
 
+                    product.last_checked = datetime.now().strftime("%d-%m-%Y, %H:%M:%S")
                     product.has_discount = True
                     product.new_price = new_price
                     product.discount_amount = discount_amount
-
-                    product_found = True
+                    
                     print("Product updated successfully")
                     break
                          
-    if not product_found:
-        raise ValueError("Product cannot be found")             
+            
     if not store_found:
         raise ValueError("Could not find store")
 
 
 #display stores
 def display_stores():
-    db_path = Path("data/db.json")
+    if len(Store.all_stores) == 0:
+        print("Sorry, no stores to display at the moment")
 
-    with open (db_path, "r") as file:
-        data = json.load(file)
-    
-    for store in data["stores"]:
-        print(f"{store["name"]}\n")
+    for store in Store.all_stores:
+        print(f"{store.name}")
 
 #display all products
 def display_products():
+    if len(Product.all_products) == 0:
+        print("Sorry, no products to display at the moment")    
     for product in Product.all_products:
-        print(f"{product.name}, {product.size} - {product.prize}")
+        print(f"{product.name}, {product.brand}, {product.size} - {product.price}")
 
 #display products in store
 def display_store_products(store_name):
     store_found = False
     for store in Store.all_stores:
         if store.name.lower().strip() == store_name.lower().strip():
+            store_found = True
+            if len(store.products) == 0:
+                print("Sorry, no products to display at the moment")
             for product in store.products:
-                print(f"{product.name}, {product.size} - {product.price}\n")
-                store_found = True
+                print(f"{product.name}, {product.brand}, {product.size} - {product.price}\n")
+                
     if not store_found:
         raise ValueError ("Store not found")
 
@@ -147,9 +156,12 @@ def display_store_vouchers(store_name):
     store_found = False
     for store in Store.all_stores:
         if store.name.lower().strip() == store_name.lower().strip():
+            store_found = True
+            if len(store.vouchers) == 0:
+                print("Sorry, no vouchers to display at the moment")            
             for voucher in store.vouchers:
                 print(f"{voucher.code}\n")
-                store_found = True
+                
     if not store_found:
         raise ValueError("Store not found")
         
@@ -157,14 +169,18 @@ def display_store_coupons(store_name):
     store_found = False
     for store in Store.all_stores:
         if store.name.lower().strip() == store_name.lower().strip():
+            store_found = True
+            if len(store.coupons) == 0:
+                print("Sorry, no coupon to display at the moment")            
             for coupon in store.coupons:
                 print(f"{coupon.code}\n")
 
-            store_found = True
+            
     if not store_found:
         raise ValueError("Store not found")
 
 def display_product(product_name):
+
     for product in Product.all_products:
         if product.name.lower().strip() == product_name.lower().strip():
             print(f"{product.name}, {product.size} - {product.price}\n")
