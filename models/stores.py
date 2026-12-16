@@ -1,6 +1,6 @@
 #import vouchers
-from vouchers import Voucher
-from coupon import Coupon
+from models.vouchers import Voucher
+from models.coupon import Coupon
 import data.db_logic
 
 #Stores Class
@@ -51,8 +51,7 @@ class Store:
         data.db_logic.save_data(new_store, "stores")
 
 
-store1 = Store("Naivas", "Supermarket", "https://example.com", "https://website.com")
-store1.save_store()
+
 
     
 

@@ -1,4 +1,4 @@
-from discount import Discount
+from models.discount import Discount
 from data.db_logic import save_data
 
 #Coupon - Child class of discount
@@ -14,8 +14,8 @@ class Coupon(Discount):
     def store(self):
         return self._store
 
-    @store.setter
-    def store(self, value):
+   
+    def set_store(self, value):
         self._store = value
 
     def save_coupon(self):

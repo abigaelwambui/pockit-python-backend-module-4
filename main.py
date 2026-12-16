@@ -1,4 +1,6 @@
-from pockit_manager import utils, validation
+from pockit_manager import utils
+from pockit_manager import validation
+from data.db_logic import load_stores_and_products
 
 def get_validated_input(prompt, *validators):
     while True:
@@ -15,13 +17,16 @@ def get_validated_input(prompt, *validators):
 #Admin registration
 def register_admin():
     print("Please register your account")
+    while True:
+        try:
+            email = get_validated_input("Please enter your email: ", validation.validate_email)
+            password = get_validated_input("Please enter your password: ", validation.validate_password)
+            utils.add_admin(email, password)
+            print("Account registered successfully!")
 
-    email = get_validated_input("Please enter your email: ", validation.validate_email(email))
-    password = get_validated_input("Please enter your password: ", validation.validate_password(password))
-    utils.add_admin(email, password)
-    print("Account registered successfully!")
-
-    return True
+            return True
+        except ValueError as e:
+            print(e)
 
 #Admin login
 def login_admin():
@@ -43,10 +48,10 @@ def login_admin():
 def add_your_store():
     print("Please fill in your store details below.")
 
-    name = get_validated_input("Enter your store name: ", validation.validate_input(name),  validation.store_exists(name))
-    store_type = get_validated_input("Please enter your store type: ", validation.validate_input(store_type), validation.validate_store_type(store_type))
-    image_url = get_validated_input("Please enter your store's image url: ", validation.validate_input(image_url), validation.validate_url(image_url))
-    website = get_validated_input("Please enter your store's website: ", validation.validate_input(website), validation.validate_url(website))
+    name = get_validated_input("Enter your store name: ", validation.validate_input,  validation.store_does_not_exist)
+    store_type = get_validated_input("Please enter your store type: ", validation.validate_input, validation.validate_store_type)
+    image_url = get_validated_input("Please enter your store's image url: ", validation.validate_input, validation.validate_url)
+    website = get_validated_input("Please enter your store's website: ", validation.validate_input, validation.validate_url)
 
     utils.add_store(name, store_type, image_url, website)
 
@@ -55,16 +60,16 @@ def add_your_store():
 def add_your_product(store_name):
     print("Please fill in the product details below.")
 
-    name = get_validated_input("Please enter the name of the product: ", validation.validate_input(name))
-    brand = get_validated_input("Please enter the product brand: ", validation.validate_input(brand))
-    category = get_validated_input("Please enter the product category: ", validation.validate_input(category), validation.validate_category(category))
-    size = get_validated_input("Please enter product size: ", validation.validate_input(size))
-    barcode = get_validated_input("Please enter the product barcode: ", validation.validate_input(barcode), validation.validate_barcode(barcode))
-    image_url = get_validated_input("Please enter image_url: ", validation.validate_input(image_url), validation.validate_url(image_url))
-    price = get_validated_input("Please enter product price: ", validation.validate_input(price), validation.validate_price(price))
-    last_checked = get_validated_input("Last checked: ", validation.validate_input(last_checked), validation.validate_last_checked(last_checked))
+    name = get_validated_input("Please enter the name of the product: ", validation.validate_input)
+    brand = get_validated_input("Please enter the product brand: ", validation.validate_input)
+    category = get_validated_input("Please enter the product category: ", validation.validate_input, validation.validate_category)
+    size = get_validated_input("Please enter product size: ", validation.validate_input)
+    barcode = get_validated_input("Please enter the product barcode: ", validation.validate_input, validation.validate_barcode)
+    image_url = get_validated_input("Please enter image_url: ", validation.validate_input, validation.validate_url)
+    price = get_validated_input("Please enter product price: ", validation.validate_input, validation.validate_price)
 
-    utils.add_product(store_name, name, brand, category, size, barcode, image_url, price, last_checked)
+
+    utils.add_product(store_name, name, brand, category, size, barcode, image_url, price)
     
 
 #add a discount
@@ -77,45 +82,49 @@ def add_discount(store_name):
     if disc_choice == "1":
         print("Fill in voucher details.")
 
-        voucher_code = get_validated_input("Enter voucher code: ", validation.validate_input(voucher_code))
-        voucher_value = get_validated_input("Enter discount value: ", validation.validate_input(voucher_value))
-        voucher_expiry_date = get_validated_input("Enter expiry date: ", validation.validate_input(voucher_expiry_date), validation.validate_last_checked(expiry_date))
-        description = get_validated_input("Enter voucher description: ", validation.validate_input(description))
-        redemption_method = get_validated_input("Enter redemption method: ", validation.validate_input(redemption_method))
+        voucher_code = get_validated_input("Enter voucher code: ", validation.validate_input)
+        voucher_value = get_validated_input("Enter discount value: ", validation.validate_input, validation.validate_price)
+        voucher_expiry_date = get_validated_input("Enter expiry date: ", validation.validate_input, validation.validate_last_checked)
+        description = get_validated_input("Enter voucher description: ", validation.validate_input)
+        redemption_method = get_validated_input("Enter redemption method: ", validation.validate_input)
         
         utils.add_voucher(store_name, voucher_code, voucher_value, voucher_expiry_date, description, redemption_method)        
     elif disc_choice == "2":
 
-        print("Fill in voucher details.")
+        print("Fill in coupon details.")
 
-        code = get_validated_input("Enter voucher code: ", validation.validate_input(code))
-        value = get_validated_input("Enter discount vale: ", validation.validate_input(value))
-        expiry_date = get_validated_input("Enter expiry date: ", validation.validate_input(expiry_date), validation.validate_last_checked(expiry_date))
-        minimum_spend = get_validated_input("Enter the minimum amount to spend: ", validation.validate_input(minimum_spend))
+        code = get_validated_input("Enter coupon code: ", validation.validate_input)
+        value = get_validated_input("Enter discount vale: ", validation.validate_input, validation.validate_price)
+        expiry_date = get_validated_input("Enter expiry date: ", validation.validate_input, validation.validate_last_checked)
+        minimum_spend = get_validated_input("Enter the minimum amount to spend: ", validation.validate_input, validation.validate_price)
     
         utils.add_coupon(store_name, code, value, expiry_date, minimum_spend)  
 
 
 #update product
-def update_product(store_name):
+def update_your_product(store_name):
     print("Add a discount to the products.")
 
-    product_name = get_validated_input("Enter product name: ", validation.validate_input(product_name))
-    new_price = get_validated_input("Enter the new price: ", validation.validate_input(product_name), validation.validate_price(new_price))
-    discount_amount = get_validated_input("Enter discount amount: ", validation.validate_input(product_name))
+    product_name = get_validated_input("Enter product name: ", validation.validate_input)
+    new_price = get_validated_input("Enter the new price: ", validation.validate_input, validation.validate_price)
+    discount_amount = get_validated_input("Enter discount amount: ", validation.validate_input)
 
     utils.update_product(store_name, product_name, new_price, discount_amount)
 
 
+#update store
 def update_store():
-        store_name = get_validated_input("Enter store name: ", validation.validate_input(store_name))
+    
+    store_name = get_validated_input("Enter store name: ", validation.validate_input, validation.store_exists)
+
+    while True:
         print("Choose what you want to update")
         print("1. Add a product to your store")
         print("2. Add a discount to your store")
         print("3. Update product")
         print("4. Exit")
 
-        choice = get_validated_input("Enter  choice(1 - 4): ", validation.validate_input(choice))
+        choice = get_validated_input("Enter  choice(1 - 4): ", validation.validate_input)
         try:
 
             if choice == "1":
@@ -123,287 +132,128 @@ def update_store():
             elif choice == "2":
                 add_discount(store_name)
             elif choice == "3":
-                update_product(store_name)
-            elif choice == "5":
+                update_your_product(store_name)
+            elif choice == "4":
                 print("Exiting programme")
-                exit()
+                break
             else:
-                raise ValueError("Invalid choice, please choose from 1 - 4")
+                print("Invalid choice, please choose from 1 - 4")
 
         except ValueError as e:
             print(e)
 
 
+#admin menu
+def admin_menu():
+    while True:
+        print("Pick an action below")
+        print("1. Add your store")
+        print("2. Update your store")
+        print("3. Exit")
 
+        choice = get_validated_input("Enter your choice (1 - 3): ")
+
+        try:
+            if choice == "1":
+                add_your_store()
+            elif choice == "2":
+                update_store()
+            elif choice == "3":
+                print("Exiting admin menu")
+                break
+            else:
+                print ("Invalid choice. Try again")
+        except ValueError as e:
+            print(e)
+
+def browse_store():
+    store = get_validated_input("Enter the store name: ", validation.validate_input, validation.store_exists)
+
+    print("1. Store products")
+    print("2. Store vouchers")
+    print("3. Store coupons")
+
+    store_choice = get_validated_input("Enter your choice (1 - 3): ", validation.validate_input)
+
+    try:
+        if store_choice == "1":
+            utils.display_store_products(store)
+        elif store_choice == "2":
+            utils.display_store_vouchers(store)
+        elif store_choice == "3":
+            utils.display_store_coupons(store)
+        else:
+            print("Invalid choice try again.")
+    except ValueError as e:
+        print(e)
+
+#Customer menu
+def customer_menu():
+    print("Welcome to Pockit, what would you like to do?")
+    print("1. View all stores")
+    print("2. View all products")
+    print("3. Search for a store")
+    print("4. Search for a product")
+    print("5. Exit")
+
+    choice = get_validated_input("Enter your choice (1 - 5): ", validation.validate_input)
+
+    try:
+        if choice == "1":
+            utils.display_stores()
+        elif choice == "2":
+            utils.display_products()
+        elif choice == "3":
+            browse_store()
+        elif choice == "4":
+            product_name = get_validated_input("Enter product name: ", validation.validate_input)
+            utils.display_product(product_name)
+        elif choice == "5":
+            print("Exiting Pockit. Welcome again")
+            return
+        else:
+            print("Invalid choice. Try again")
         
-
-    
-
+    except ValueError as e:
+        print (e)    
 
 
 
 def main():
+    load_stores_and_products()
     while True:
             print("Welcome to Pockit! Please choose an option below")
             print("1. Admin")
             print("2. Customer")
-            answer = input("Enter your choice (1/2): ")
+            print("3. Exit")
+            answer = input("Enter your choice (1 - 3): ")
 
             if answer == "1":
                 print("1. Register your account.")
                 print("2. Login")
                 response = input("Enter your choice(1 or 2): ")
 
-                #Register account
-                if response == "1":
-                    while True:
-                        try:
-                            email = input("Please enter your email: ")
-                            password = input("Please enter your Password: ")
-                            validation.validate_email(email) #validate the user email
-                            validation.validate_password(password) #validate the user's password
-                            utils.add_admin(email, password) #save the admin to the server
-
-                            print("Account registered successfully!")
-                            break
-
-                        except ValueError as e:
-                            print(e)
-                
-                #Login to Pockit
-                elif response == "2":
-                    while True:
-                        try:
-                            email = input("Please enter your email: ")
-                            password = input("Please enter your Password: ")    
-                            validation.authenticate_user(email, password) #authenticate admin details
-
-                            print("Welcome back!")
-                            break
-
-                        except ValueError as e:
-                            print(e)
-
-                else:
-                    print("Invalid choice. Please try again.")  
-
-
-                #Choose an action after successful log in or registration                 
-                print("Pick an action below")
-                print("1. Add your store")
-                print("2. Add a product to your store")
-                print("3. Add a discount to your store")
-                print("4. Update your store")
-                print("5. Exit")
-                choice = input("Enter your choice(1 - 5): ")
-
                 try:
-                    if choice == "1":
-                        print("Please fill in your store details below.")
-
-                        while True:
-                            try: 
-                                name = input("Enter your store name: ")
-                                validation.validate_input(name)
-                                validation.store_exists(name)
-                                break
-
-                            except ValueError as e:
-                                print(e)
-                        
-                        while True:
-                            try:
-                                store_type = input("Please enter your store type: ")
-                                validation.validate_input(store_type)
-                                validation.validate_store_type(store_type) #Check if store type exists
-                                break
-                            except ValueError as e:
-                                print (e)
-
-                        while True:
-                            try:
-                                image_url = input("Please enter your store's image url: ")
-                                validation.validate_input(image_url)
-                                validation.validate_url(image_url)
-                                break
-                            except ValueError as e:
-                                print (e)
-
-                                
-                        while True:
-                            try:
-                                website = input("Please enter your store's website: ")
-                                validation.validate_input(website)
-                                validation.validate_url(website)
-                                break
-                            except ValueError as e:
-                                print (e)
-            
-                        utils.add_store(name, store_type, image_url, website) #save store to data base
-
-                    elif choice == "2":
-                        print("Please fill in the product details below.")
-
-                        while True:
-                            try:
-                                name = input("Please enter the name of the product: ")
-                                validation.validate_input(name)
-                                
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                brand = input("Please enter the product brand: ")
-                                validation.validate_input(brand)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                category = input("Please enter the product category: ")
-                                validation.validate_input(category)
-                                validation.validate_category(category)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                size = input("Please enter product size: ")
-                                validation.validate_input(size)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                barcode = input("Please enter the product barcode: ")
-                                validation.validate_input(barcode)
-                                validation.validate_barcode(barcode)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                image_url = input("Please enter image_url: ")
-                                validation.validate_input(image_url)
-                                validation.validate_url(image_url)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                price = input("Please enter product price: ")
-                                validation.validate_input(price)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        while True:
-                            try:
-                                last_checked = input("Last checked: ")
-                                validation.validate_input(last_checked)
-                                validation.validate_last_checked(last_checked)
-
-                                break
-                            except ValueError as e:
-                                print(e)
-
-                        utils.add_product(name, brand, category, size, barcode, image_url, price, last_checked)
-
-                    elif choice == "3":
-                        print("Choose discount type below.")
-                        print("1. Voucher")
-                        print("2. Coupon")
-                        disc_choice = input("Enter choice(1 or 2): ")
-
-                        if disc_choice == "1":
-                            while True:
-                                try:
-                                    print("Fill in voucher details.")
-                                    voucher_code = input("Enter voucher code: ")
-                                    validation.validate_input(voucher_code)
-
-                                    voucher_value = input("Enter discount vale: ")
-                                    validation.validate_input(voucher_value)
-
-                                    voucher_expiry_date = input("Enter expiry date: ")
-                                    validation.validate_input(voucher_expiry_date)
-
-                                    description = input("Enter voucher description: ")
-                                    validation.validate_input(description)
-
-                                    redemption_method = input("Enter redemption method: ")
-                                    validation.validate_input(redemption_method)
-
-                                    utils.add_voucher(voucher_code, voucher_value, voucher_expiry_date, description, redemption_method)
-
-                                    break
-                                except ValueError as e:
-                                    print(e)
-                        elif disc_choice == "2":
-                            while True:
-                                try:
-                                    print("Fill in voucher details.")
-                                    code = input("Enter voucher code: ")
-                                    validation.validate_input(code)
-
-                                    value = input("Enter discount vale: ")
-                                    validation.validate_input(value)
-
-                                    expiry_date = input("Enter expiry date: ")
-                                    validation.validate_input(expiry_date)
-
-                                    minimum_spend = input("Enter the minimum amount to spend: ")
-                                    validation.validate_input(minimum_spend)
-
-                                    utils.add_coupon(code, value, expiry_date, minimum_spend)
-
-                                    break
-                                except ValueError as e:
-                                    print(e)                        
-                    elif choice == "4":
-                        print("Add a discount to the products.")
-
-                        while True:
-                            try:
-                                product_name = input("Enter product name: ")
-                                validation.validate_input(product_name)
-
-                                new_price = input("Enter the new price: ")
-                                validation.validate_input(new_price)
-
-                                discount_amount = input("Enter discount amount: ")
-                                validation.validate_input(discount_amount)
-
-                                utils.update_product(product_name, new_price, discount_amount)
-                                break
-                            
-                            except ValueError as e:
-                                print(e)
-
-                    elif choice == "5":
-                        print("Exiting Pockiting, welcome again.")
-                        break
+                    if response == "1":
+                        register_admin()
+                        admin_menu()
+                    elif response == "2":
+                        login_admin()
+                        admin_menu()
                     else:
-                        print("Invalid choice. Please try again.")
-
+                        print("Invalid choice. Try again.")
+                    
                 except ValueError as e:
-                    print(f"Error: {e}")
+                    print(e) 
+
+            elif answer == "2":
+                customer_menu()
+
+            elif answer == "3":
+                print("Exiting Pockit. Welcome again")
+                break
 
 if __name__ == "__main__":
-    main()
-            
+    main()                       
 
                 

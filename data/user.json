@@ -1,17 +1,29 @@
 {
-  "users": [
-
-    {
-      "email": "abby@example.com",
-      "passWord": "123P@ssword",
-      "id": "2ogkkWuFsDA"
-    },
-
-    {
-      "email": "joy@email.com",
-      "passWord": "1Love!123",
-      "id": "js2AChYhy4E"
-    }
-  ]
-
+    "users": [
+        {
+            "email": "joy@email.com",
+            "password": "1Love!123",
+            "id": "js2AChYhy4E"
+        },
+        {
+            "email": "abby@yahoo.com",
+            "password": "@PassWord123"
+        },
+        {
+            "email": "cate@gmail.com",
+            "password": "123CAte@"
+        },
+        {
+            "email": "lev@mail.com",
+            "password": "456PassWord!"
+        },
+        {
+            "email": "abby@min.com",
+            "password": "123!Pass"
+        },
+        {
+            "email": "naivas",
+            "password": "naivas@mail.com"
+        }
+    ]
 }
