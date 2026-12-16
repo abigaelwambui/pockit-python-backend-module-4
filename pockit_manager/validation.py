@@ -37,8 +37,10 @@ def authenticate_user(email, password):
         data = json.load(file)
 
     for user in data["users"]:
-        if user["email"] != email or user["password"] != password:
-            raise ValueError("Wrong email or password")
+        if user["email"] == email and user["password"] == password:
+            return True
+    
+    raise ValueError("Wrong email or password")
 
 
 #Check if store is already in the server
@@ -50,8 +52,20 @@ def store_exists(name):
 
     for store in data["stores"]:
         if store["name"].strip().lower() == name.strip().lower():
-            raise ValueError("Store already exists")
-        
+            return True
+    return False
+
+#Store does not exist
+def store_does_not_exist(name):
+    db_path = Path("data/db.json")
+
+    with open (db_path, "r") as file:
+        data = json.load(file)
+
+    for store in data["stores"]:
+        if store["name"].strip().lower() == name.strip().lower():
+            raise ValueError("A store with this name already exists!")
+             
 
 #Check if store type exists
 def validate_store_type(type):

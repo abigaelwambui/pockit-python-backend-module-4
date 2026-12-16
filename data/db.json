@@ -4,75 +4,36 @@
             "name": "Naivas",
             "type": "Supermarket",
             "image_url": "https://example.com",
-            "website": "https://website.com"
-        },
-        {
-            "name": "Naivas",
-            "type": "Supermarket",
-            "image_url": "https://example.com",
-            "website": "https://website.com"
-        },
-        {
-            "name": "Naivas",
-            "type": "Supermarket",
-            "image_url": "https://example.com",
-            "website": "https://website.com"
-        },
-        {
-            "name": "Quickmart",
-            "type": "Supermarket",
-            "image_url": "https://ex.com",
             "website": "https://web.com"
-        },
-        {
-            "name": "Naivas",
-            "type": "Supermarket",
-            "image_url": "https://example.com",
-            "website": "https://website.com"
         }
     ],
     "products": [
         {
-            "name": "Cooking Oil",
-            "brand": "Rina",
-            "category": "Groceries",
-            "size": "5 litres",
-            "barcode": "6161008472935",
-            "image_url": "https://imageexample.com",
-            "price": "1600",
-            "last_checked": "12-06-2026"
-        },
-        {
-            "name": "Cooking Oil",
-            "brand": "Rina",
-            "category": "Groceries",
-            "size": "5 litres",
-            "barcode": "6161008472935",
-            "image_url": "https://imageexample.com",
-            "price": "1600",
-            "last_checked": "12-06-2026"
-        },
-        {
-            "name": "Cooking Oil",
-            "brand": "Rina",
-            "category": "Groceries",
-            "size": "5 litres",
-            "barcode": "6161008472935",
-            "image_url": "https://imageexample.com",
-            "price": "1600",
-            "last_checked": "12-06-2026"
-        },
-        {
-            "name": "Cooking Oil",
-            "brand": "Rina",
-            "category": "Groceries",
-            "size": "5 litres",
-            "barcode": "6161008472935",
-            "image_url": "https://imageexample.com",
-            "price": "1600",
-            "last_checked": "12-06-2026"
+            "name": "Milk",
+            "brand": "Brookside",
+            "category": "Food & Groceries",
+            "size": "500 ml",
+            "barcode": "1234567890123",
+            "image_url": "https://milk.com",
+            "price": "95",
+            "last_checked": "1-12-2026"
         }
     ],
-    "vouchers": [],
-    "coupons": []
+    "vouchers": [
+        {
+            "code": "12345",
+            "discount_value": "200",
+            "expiry_date": "12-01-2027",
+            "description": "200 off your next purchase",
+            "redemption_method": "mobile app"
+        }
+    ],
+    "coupons": [
+        {
+            "code": "23456",
+            "discount_value": "30",
+            "expiry_date": "12-03-2027",
+            "minimum_spend": "3000"
+        }
+    ]
 }

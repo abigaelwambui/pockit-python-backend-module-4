@@ -1,4 +1,4 @@
-from discount import Discount
+from models.discount import Discount
 from data.db_logic import save_data
 
 #Coupon - Child class of discount

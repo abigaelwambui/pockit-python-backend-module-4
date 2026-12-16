@@ -10,8 +10,8 @@ def add_user(user):
         data = json.load(file)
 
     new_user = {
-        "email": user.email,
-        "password": user.password
+        "email": user["email"],
+        "password": user["password"]
     }
 
     data["users"].append(new_user)

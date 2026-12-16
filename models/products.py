@@ -48,8 +48,8 @@ class Product:
 
         save_data(new_product, "products")
 
-product1 = Product("Cooking Oil", "Rina", "Groceries", "5 litres", "6161008472935", "https://imageexample.com", "1600", "12-06-2026")
-product1.save_product()
+# product1 = Product("Cooking Oil", "Rina", "Groceries", "5 litres", "6161008472935", "https://imageexample.com", "1600", "12-06-2026")
+# product1.save_product()
 
 
 

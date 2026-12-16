@@ -14,3 +14,14 @@ def save_data(new_object, variable):
     with open (db_path, "w") as file:
         json.dump(data, file, indent=4)
 
+#to load data
+def load_data():
+    db_path = Path("data/db.json")
+    
+    with open (db_path, "r") as file:
+        return json.load(file)
+
+data = load_data()
+
+
+
