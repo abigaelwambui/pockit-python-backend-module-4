@@ -1,25 +1,34 @@
-#Voucher class
-class Voucher:
+from discount import Discount
+from data.db_logic import save_data
+
+#Voucher class- Child class of Discount
+class Voucher (Discount):
     all_vouchers = []
 
-    def __init__(self, code, description, minimum_spend, expires_at, is_redeemable, is_available):
-        self.__code = code
+    def __init__(self, code, discount_value, expiry_date, description, redemption_method):
+        super().__init__(code, discount_value, expiry_date)
         self.description = description
-        self.minimum_spend = minimum_spend
-        self.expires_at = expires_at
-        self.is_redeemable = is_redeemable
-        self.is_available = is_available
-        self.store = None
+        self.redemption_method = redemption_method
+        self._store = None
         Voucher.all_vouchers.append(self)
 
     @property
     def store(self):
-        return self.store
+        return self._store
 
     @store.setter
     def store(self, value):
-        self.store = value
+        self._store = value
+    def save_voucher(self):
+        new_voucher = {
+            "code": self.code, 
+            "discount_value": self.discount_value, 
+            "expiry_date": self.expiry_date,
+            "description": self.description, 
+            "redemption_method": self.redemption_method
+        }
 
-    @property
-    def code(self):
-        return self.__code
+        save_data(new_voucher, "vouchers")
+    
+
+

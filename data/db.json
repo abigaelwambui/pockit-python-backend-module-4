@@ -1,0 +1,78 @@
+{
+    "stores": [
+        {
+            "name": "Naivas",
+            "type": "Supermarket",
+            "image_url": "https://example.com",
+            "website": "https://website.com"
+        },
+        {
+            "name": "Naivas",
+            "type": "Supermarket",
+            "image_url": "https://example.com",
+            "website": "https://website.com"
+        },
+        {
+            "name": "Naivas",
+            "type": "Supermarket",
+            "image_url": "https://example.com",
+            "website": "https://website.com"
+        },
+        {
+            "name": "Quickmart",
+            "type": "Supermarket",
+            "image_url": "https://ex.com",
+            "website": "https://web.com"
+        },
+        {
+            "name": "Naivas",
+            "type": "Supermarket",
+            "image_url": "https://example.com",
+            "website": "https://website.com"
+        }
+    ],
+    "products": [
+        {
+            "name": "Cooking Oil",
+            "brand": "Rina",
+            "category": "Groceries",
+            "size": "5 litres",
+            "barcode": "6161008472935",
+            "image_url": "https://imageexample.com",
+            "price": "1600",
+            "last_checked": "12-06-2026"
+        },
+        {
+            "name": "Cooking Oil",
+            "brand": "Rina",
+            "category": "Groceries",
+            "size": "5 litres",
+            "barcode": "6161008472935",
+            "image_url": "https://imageexample.com",
+            "price": "1600",
+            "last_checked": "12-06-2026"
+        },
+        {
+            "name": "Cooking Oil",
+            "brand": "Rina",
+            "category": "Groceries",
+            "size": "5 litres",
+            "barcode": "6161008472935",
+            "image_url": "https://imageexample.com",
+            "price": "1600",
+            "last_checked": "12-06-2026"
+        },
+        {
+            "name": "Cooking Oil",
+            "brand": "Rina",
+            "category": "Groceries",
+            "size": "5 litres",
+            "barcode": "6161008472935",
+            "image_url": "https://imageexample.com",
+            "price": "1600",
+            "last_checked": "12-06-2026"
+        }
+    ],
+    "vouchers": [],
+    "coupons": []
+}

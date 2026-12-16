@@ -1,5 +1,8 @@
+from data.db_logic import save_data
+
 #Products Class
 class Product:
+    all_products = []
     def __init__(self, name, brand, category, size, barcode, image_url, price, last_checked):
         self.name = name
         self.brand = brand
@@ -9,8 +12,14 @@ class Product:
         self.image_url = image_url
         self.price = price
         self.last_checked = last_checked
-        self.has_has_discount = False
-        self.store = [] #To carry all the stores the product
+        self.has_discount = False
+        self.new_price = None
+        self.discount_amount = None
+        Product.all_products.append(self)
+
+        self.stores = [] #To carry all the stores the product
+
+        
     
 
     @property
@@ -19,9 +28,28 @@ class Product:
 
 #Many to many relationship with the store
     def add_store(self, store):
-        self.store.append(store)
-        store.add_product.append(self)
+        self.stores.append(store)
+        store.add_product(self)
 
+    
+#Save to db.json
+    def save_product(self):
+
+        new_product = {
+            "name": self.name, 
+            "brand": self.brand,
+            "category": self.category,
+            "size": self.size, 
+            "barcode": self.barcode,
+            "image_url": self.image_url, 
+            "price": self.price, 
+            "last_checked": self.last_checked
+        }
+
+        save_data(new_product, "products")
+
+product1 = Product("Cooking Oil", "Rina", "Groceries", "5 litres", "6161008472935", "https://imageexample.com", "1600", "12-06-2026")
+product1.save_product()
 
 
 
