@@ -21,7 +21,25 @@ def load_data():
     with open (db_path, "r") as file:
         return json.load(file)
 
-data = load_data()
+
+
+def load_stores_and_products():
+    from models.stores import Store
+    from models.products import Product
+
+    data = load_data()
+    Store.all_stores.clear()
+    Product.all_products.clear()
+
+    #load store data
+    for store_data in data["stores"]:
+        Store(store_data["name"], store_data["type"], store_data["image_url"], store_data["website"])
+
+    #load products data
+    for product_data in data["products"]:
+        Product(product_data["name"], product_data["brand"], product_data["category"], product_data["size"], product_data["barcode"], product_data["image_url"], product_data["price"], product_data["last_checked"])
+        
+    
 
 
 

@@ -5,6 +5,12 @@
             "type": "Supermarket",
             "image_url": "https://example.com",
             "website": "https://web.com"
+        },
+        {
+            "name": "Hisense",
+            "type": "Electronics Store",
+            "image_url": "https://hisense.com",
+            "website": "https://hisense.com"
         }
     ],
     "products": [
