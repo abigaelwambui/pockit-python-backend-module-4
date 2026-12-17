@@ -21,19 +21,6 @@
     ],
     "products": [
         {
-            "name": "Milk",
-            "brand": "Ilara",
-            "category": "Food & Groceries",
-            "size": "500ml",
-            "barcode": "1234325678769",
-            "image_url": "https://mi.com",
-            "price": "95",
-            "last_checked": "1-03-2026",
-            "stores": [
-                "Naivas"
-            ]
-        },
-        {
             "name": "Yoghurt",
             "brand": "Brookside",
             "category": "Food & Groceries",
@@ -42,6 +29,22 @@
             "image_url": "https://yough.com",
             "price": "150",
             "last_checked": "16/12/Y, 13:52:01",
+            "stores": [
+                "Naivas"
+            ]
+        },
+        {
+            "name": "Milk",
+            "brand": "Daima",
+            "category": "Food & Groceries",
+            "size": "500ml",
+            "barcode": "1234567890123",
+            "image_url": "https://image.com",
+            "price": "95",
+            "last_checked": "17-12-2026, 04:05:33",
+            "has_discount": true,
+            "new_price": "50",
+            "discount_amount": "45",
             "stores": [
                 "Naivas"
             ]

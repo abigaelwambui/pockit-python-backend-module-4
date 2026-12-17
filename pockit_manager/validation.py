@@ -82,7 +82,7 @@ def validate_category(category):
 
 #validate the barcode
 def validate_barcode(barcode):
-    if not re.match(r'^(\d{8}|\d{13})$', barcode):
+    if not re.fullmatch(r'(\d{8}|\d{13})', barcode):
         raise ValueError("Invalid barcode. Please enter a new code.")
 
 #validate url

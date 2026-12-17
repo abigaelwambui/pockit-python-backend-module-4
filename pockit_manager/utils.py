@@ -4,7 +4,7 @@ from models.vouchers import Voucher
 from models.coupon import Coupon
 from models.user import User
 from datetime import datetime
-
+from data.db_logic import update_data
 
 #Adding a admin:
 def add_admin(email, password):
@@ -114,6 +114,15 @@ def update_product(store_name, name, new_price, discount_amount):
                     product.new_price = new_price
                     product.discount_amount = discount_amount
                     product_found = True
+
+                    updates = {
+                        "has_discount": True,
+                        "new_price": new_price,
+                        "discount_amount": discount_amount,
+                        "last_checked": product.last_checked
+                    }
+
+                    update_data("products", "barcode", product.barcode, updates)
                     
                     print("Product updated successfully")
                     break

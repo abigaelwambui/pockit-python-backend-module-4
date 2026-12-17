@@ -45,6 +45,22 @@ def load_stores_and_products():
                 if store.name.lower().strip() == store_name.lower().strip():
                     product.add_store(store)
                     break
+
+#update data in json
+def update_data(variable, identifier, value, updates):
+    data = load_data()
+
+    for item in data[variable]:
+        if item[identifier] == value:
+            item.update(updates)
+
+            with open (Path("data/db.json"), "w") as file:
+                json.dump(data, file, indent=4)
+
+            return True
+    raise ValueError("Could not find the record to update")
+
+
     
 
 

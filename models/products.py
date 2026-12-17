@@ -45,6 +45,9 @@ class Product:
             "image_url": self.image_url, 
             "price": self.price, 
             "last_checked": self.last_checked,
+            "has_discount": False,
+            "new_price": None,
+            "discount_amount": None,
             "stores": [store.name for store in self.stores]
         }
 
