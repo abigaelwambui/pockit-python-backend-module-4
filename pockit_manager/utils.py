@@ -102,18 +102,18 @@ def update_product(store_name, name, new_price, discount_amount):
 
             if len(store.products) == 0:
                 print("Sorry, no products to display at the moment")   
-                return
+               
                         
             for product in store.products:
              
                 
-                if product.name == name:
-                    product_found = True
+                if product.name.lower().strip() == name.lower().strip():
 
                     product.last_checked = datetime.now().strftime("%d-%m-%Y, %H:%M:%S")
                     product.has_discount = True
                     product.new_price = new_price
                     product.discount_amount = discount_amount
+                    product_found = True
                     
                     print("Product updated successfully")
                     break
@@ -121,6 +121,8 @@ def update_product(store_name, name, new_price, discount_amount):
             
     if not store_found:
         raise ValueError("Could not find store")
+    if not product_found:
+        raise ValueError("Could not find product")
 
 
 #display stores

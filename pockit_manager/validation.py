@@ -18,7 +18,8 @@ def validate_email(email):
     email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
 
     if not re.match(email_pattern, email):
-        print("Invalid email format.")
+        raise ValueError("Invalid email format.")
+        
 
 
 #Validate password
@@ -26,7 +27,8 @@ def validate_password(password):
     password_pattern = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$'
 
     if not re.match(password_pattern, password):
-        print("Invalid password format.")   
+        raise ValueError("Invalid password format.")
+         
 
 
 #Authenticate user
