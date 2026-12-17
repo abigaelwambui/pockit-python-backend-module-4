@@ -106,10 +106,11 @@ def update_your_product(store_name):
     print("\nAdd a discount to the products.")
 
     product_name = get_validated_input("Enter product name: ", validation.validate_input)
+    product_brand = get_validated_input("Enter product brand: ", validation.validate_input)
     new_price = get_validated_input("Enter the new price: ", validation.validate_input, validation.validate_price)
     discount_amount = get_validated_input("Enter discount amount: ", validation.validate_input)
 
-    utils.update_product(store_name, product_name, new_price, discount_amount)
+    utils.update_product(store_name, product_name, product_brand, new_price, discount_amount)
 
 
 #update store
