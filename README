@@ -1,0 +1,39 @@
+OVERVIEW
+
+    Pockit is a price comparison app that can be used by both customers and admins. It provides different products from different stores. It also allows the user to check products and compare the prices across different stores. It also provides voucher codes from different stores.
+
+    - The One to Many relationship is between the Store Class and the Voucher and Coupon Class, where one store can have many vouchers and coupons
+    - The Many to Many relationship is between the Store Class and the Product Class, where one store can have many products, and one product can be in many stores.
+    - There is an Inheritance from the Discount Class(parent) and the Voucher and Coupon Classes(children.)
+    - The discount codes are encapsulated to make them private, and can be accessed through the property decorator
+
+
+
+FEATURES
+
+    The admins are able to:
+    1. Add a store
+    2. Add a product to the store
+    3. Add a discount to the store, whether voucher or coupon
+    4. Update the price of the products
+
+    The customer is able to:
+    1. View all stores
+    2. View all products to compare prices
+    3. View the products in a particular store
+
+
+
+HOW TO RUN THE PROJECT
+
+    1. In your terminal run python3 main.py. It will lead you to the first menu, where you choose whether you're an admin or a customer.
+    2. If you're an admin enter 1 as your choice and it will lead you to whether to register an account or login
+    3. If you choose 1, you will register your account using an email and password
+    4. If you choose 2, you will login to your existing account using your email and passord
+    5. If the input validation and user authentication succeeds, you will be led to the admin menu
+    6. Follow the menu prompts to add and manage your stores
+    7. If you're a customer enter 2 as your choice, and it will lead you to the customer menu
+    8. Follow the menu prompts to view stores, products, vouchers, and compare prices
+
+
+

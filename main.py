@@ -122,7 +122,7 @@ def update_store():
         print("1. Add a product to your store")
         print("2. Add a discount to your store")
         print("3. Update product")
-        print("4. Exit")
+        print("4. Back")
 
         choice = get_validated_input("Enter  choice(1 - 4): ", validation.validate_input)
         try:
@@ -149,7 +149,7 @@ def admin_menu():
         print("\nPick an action below")
         print("1. Add your store")
         print("2. Update your store")
-        print("3. Exit")
+        print("3. Back")
 
         choice = get_validated_input("Enter your choice (1 - 3): ")
 
@@ -194,7 +194,7 @@ def customer_menu():
     print("2. View all products")
     print("3. Search for a store")
     print("4. Search for a product")
-    print("5. Exit")
+    print("5. Back")
 
     choice = get_validated_input("Enter your choice (1 - 5): ", validation.validate_input)
 
