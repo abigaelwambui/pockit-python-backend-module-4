@@ -12,6 +12,20 @@
                     "new_price": null,
                     "discount_amount": 0,
                     "last_checked": "17-12-2026, 08:26:23"
+                },
+                "6161107151485": {
+                    "price": "180",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 09:49:14"
+                },
+                "1728394091283": {
+                    "price": "300",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 09:51:57"
                 }
             }
         },
@@ -33,6 +47,13 @@
                     "new_price": "80",
                     "discount_amount": "10",
                     "last_checked": "17-12-2026, 08:31:46"
+                },
+                "1728394091283": {
+                    "price": "400",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 09:53:29"
                 }
             }
         },
@@ -40,7 +61,68 @@
             "name": "Levi",
             "type": "Clothing & Fashion Store",
             "image_url": "https://levi.com",
-            "website": "https://levi.com"
+            "website": "https://levi.com",
+            "prices": {
+                "1100229933884": {
+                    "price": "3000",
+                    "has_discount": true,
+                    "new_price": "2500",
+                    "discount_amount": "500",
+                    "last_checked": "17-12-2026, 10:00:00"
+                }
+            }
+        },
+        {
+            "name": "Tumaini",
+            "type": "Supermarket",
+            "image_url": "https://logo.com",
+            "website": "https://tumaini.com",
+            "prices": {}
+        },
+        {
+            "name": "Woolworth",
+            "type": "Clothing & Fashion Store",
+            "image_url": "https://woolworth.com",
+            "website": "https://woolworthweb.com",
+            "prices": {
+                "1100229933884": {
+                    "price": "3000",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 10:08:26"
+                }
+            }
+        },
+        {
+            "name": "Carrefour",
+            "type": "Supermarket",
+            "image_url": "https://image.com",
+            "website": "https://carrefour.com",
+            "prices": {
+                "6161107151485": {
+                    "price": "150",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 10:11:31"
+                }
+            }
+        },
+        {
+            "name": "Duka",
+            "type": "Supermarket",
+            "image_url": "https://image.com",
+            "website": "https://duka.com",
+            "prices": {
+                "1029384756473": {
+                    "price": "80",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 10:26:31"
+                }
+            }
         }
     ],
     "products": [
@@ -54,6 +136,53 @@
             "stores": [
                 "Naivas",
                 "Jaza"
+            ]
+        },
+        {
+            "name": "Yoghurt",
+            "brand": "Brookside",
+            "category": "Food & Groceries",
+            "size": "450g",
+            "barcode": "6161107151485",
+            "image_url": "https://plus.com",
+            "stores": [
+                "Naivas",
+                "Carrefour"
+            ]
+        },
+        {
+            "name": "Bathing Soap",
+            "brand": "Dove",
+            "category": "Personal Care",
+            "size": "300g",
+            "barcode": "1728394091283",
+            "image_url": "https://dove.com",
+            "stores": [
+                "Naivas",
+                "Jaza"
+            ]
+        },
+        {
+            "name": "Denim Trousers",
+            "brand": "Levi",
+            "category": "Clothing & Fashion",
+            "size": "XS - XL",
+            "barcode": "1100229933884",
+            "image_url": "https://levi.com",
+            "stores": [
+                "Levi",
+                "Woolworth"
+            ]
+        },
+        {
+            "name": "Milk",
+            "brand": "Brookside",
+            "category": "Food & Groceries",
+            "size": "500ml",
+            "barcode": "1029384756473",
+            "image_url": "https://milk.com",
+            "stores": [
+                "Duka"
             ]
         }
     ],
@@ -78,6 +207,13 @@
             "expiry_date": "20-12-2027",
             "description": "Get 30% percent off when you buy milk from any brand",
             "redemption_method": "Mobile app"
+        },
+        {
+            "code": "MILK8900",
+            "discount_value": "20",
+            "expiry_date": "12-01-2027",
+            "description": "Get 20% off your next milk purchase",
+            "redemption_method": "mobile app"
         }
     ],
     "coupons": [

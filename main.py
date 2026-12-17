@@ -194,7 +194,7 @@ def customer_menu():
     print("1. View all stores")
     print("2. View all products")
     print("3. Search for a store")
-    print("4. Search for a product")
+    print("4. Search for a product and Compare Prices")
     print("5. Back")
 
     choice = get_validated_input("Enter your choice (1 - 5): ", validation.validate_input)

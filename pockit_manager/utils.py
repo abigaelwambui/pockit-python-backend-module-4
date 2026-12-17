@@ -180,17 +180,21 @@ def display_stores():
     if len(Store.all_stores) == 0:
         print("Sorry, no stores to display at the moment")
 
+    print("\nFeatured Stores:")
     for store in Store.all_stores:
-        print(f"{store.name}")
+        
+        print(f" - {store.name}")
 
 #display all products
 def display_products():
     if not Product.all_products:
         print("Sorry, no products to display at the moment")    
         return
-    
+
+    print("\nAll Products:")
     for product in Product.all_products:
-        print(f"{product.name}, {product.brand}\n Quantity: {product.size}")
+        
+        print(f"\n{product.name}, {product.brand}\nQuantity: {product.size}")
         
         if not product.stores:
             print("No stores available for this product")
@@ -199,14 +203,14 @@ def display_products():
             price_info = store.prices.get(product.barcode)
 
             if price_info is None:
-                print(f"{store.name}: Price unavailable")
+                print(f" - {store.name}: Price unavailable")
                 continue
 
             if price_info["new_price"] is None:
-                print(f"{store.name}: Price: {price_info["price"]}")  
+                print(f" - {store.name}: Price: {price_info["price"]}")  
 
             else:
-                print(f"{store.name}: Original Price: {price_info["price"]}" f"-New Price: {price_info["new_price"]}")
+                print(f" - {store.name}: Original Price: {price_info["price"]}" f"-New Price: {price_info["new_price"]}")
         
 
 #display products in store
@@ -218,20 +222,22 @@ def display_store_products(store_name):
             if len(store.products) == 0:
                 print("Sorry, no products to display at the moment")
                 return
+            
+            print(f"\nProducts in {store.name}:")
 
             for product in store.products:
                 price_info = store.prices.get(product.barcode)
 
                 if price_info is None:
-                    print(f"{product.name}: Price info iss unavailable")
+                    print(f"\n - {product.name}: Price info iss unavailable")
                     continue
                 
                 if price_info["new_price"] is None:
-                    print(f"{product.name}, {product.brand}\n"
-                    f"Quantity: {product.size}, Price: {price_info["price"]}\n")
+                    
+                    print(f"\n - {product.name}, {product.brand} - Quantity: {product.size}, Price: {price_info["price"]}")
 
                 else:
-                    print(f"{product.name}, {product.brand}\n Quantity: {product.size}, Original Price: {price_info["price"]} - New Price: {price_info["new_price"]}\n")
+                    print(f"\n - {product.name}, {product.brand} - Quantity: {product.size}, Original Price: {price_info["price"]} - New Price: {price_info["new_price"]}")
                 return
                 
     if not store_found:
@@ -240,13 +246,15 @@ def display_store_products(store_name):
 #Display store vouchers and coupons
 def display_store_vouchers(store_name):
     store_found = False
+
     for store in Store.all_stores:
+        print(f"Vouchers in {store.name}")
         if store.name.lower().strip() == store_name.lower().strip():
             store_found = True
             if len(store.vouchers) == 0:
                 print("Sorry, no vouchers to display at the moment")            
             for voucher in store.vouchers:
-                print(f"{voucher.code}\n")
+                print(f"\n{voucher.code}\n")
                 
     if not store_found:
         raise ValueError("Store not found")
@@ -254,12 +262,13 @@ def display_store_vouchers(store_name):
 def display_store_coupons(store_name):
     store_found = False
     for store in Store.all_stores:
+        print(f"Vouchers in {store.name}")
         if store.name.lower().strip() == store_name.lower().strip():
             store_found = True
             if len(store.coupons) == 0:
                 print("Sorry, no coupon to display at the moment")            
             for coupon in store.coupons:
-                print(f"{coupon.code}\n")
+                print(f"\n{coupon.code}\n")
 
             
     if not store_found:
@@ -271,11 +280,13 @@ def display_product(product_name):
 
     product_found = False
 
+
     for product in Product.all_products:
 
         if product.name.lower().strip() == product_name.lower().strip():
             product_found = True
-            print(f"{product.name}, {product.brand}\n Quantity: {product.size}")
+            print(f"Compare Prices of {product.name}")
+            print(f"\n{product.name}, {product.brand}\nQuantity: {product.size}\n")
 
             if len(product.stores) == 0:
                 print("This product is not available in any store.")
@@ -285,13 +296,13 @@ def display_product(product_name):
                 price_info = store.prices.get(product.barcode)
 
                 if price_info is None:
-                    print(f"{store.name}: Price unavailble")
+                    print(f"\n - {store.name}: Price unavailble")
                 
                 elif price_info["new_price"] is None:
-                    print(f"{store.name}: Price: {price_info["price"]}")
+                    print(f"\n - {store.name}: Price: {price_info["price"]}")
                 
                 else:
-                    print(f"{store.name}: Original Price: {price_info["price"]} - New Price {price_info["new_price"]}")
+                    print(f"\n - {store.name}: Original Price: {price_info["price"]} - New Price {price_info["new_price"]}")
                 
 
 
