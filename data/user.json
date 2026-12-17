@@ -36,6 +36,10 @@
         {
             "email": "mwai@mail.com",
             "password": "53&JohnM"
+        },
+        {
+            "email": "cat@mail.com",
+            "password": "123CAte!"
         }
     ]
 }

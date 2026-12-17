@@ -48,6 +48,22 @@
             "stores": [
                 "Naivas"
             ]
+        },
+        {
+            "name": "milk",
+            "brand": "brookside",
+            "category": "Food & Groceries",
+            "size": "500ml",
+            "barcode": "1234567890128",
+            "image_url": "https://maziwa.com",
+            "price": "80",
+            "last_checked": "17/12/Y, 04:21:26",
+            "has_discount": false,
+            "new_price": null,
+            "discount_amount": null,
+            "stores": [
+                "Jaza"
+            ]
         }
     ],
     "vouchers": [

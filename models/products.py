@@ -12,7 +12,7 @@ class Product:
         self.__barcode = barcode #Encapsulation for the barcode
         self.image_url = image_url
         self.price = price
-        self.last_checked = datetime.now().strftime("%d/%m/Y, %H:%M:%S")
+        self.last_checked = datetime.now().strftime("%d/%m/YY, %H:%M:%S")
         self.has_discount = False
         self.new_price = None
         self.discount_amount = None
