@@ -22,8 +22,24 @@
             "password": "123!Pass"
         },
         {
-            "email": "naivas",
-            "password": "naivas@mail.com"
+            "email": "abby@fox.com",
+            "password": "123@123Pa"
+        },
+        {
+            "email": "mwangi@mail.com",
+            "password": "123@Password"
+        },
+        {
+            "email": "mwan2@gmail.com",
+            "password": "3Mwan@2026"
+        },
+        {
+            "email": "mwai@mail.com",
+            "password": "53&JohnM"
+        },
+        {
+            "email": "cat@mail.com",
+            "password": "123CAte!"
         }
     ]
 }

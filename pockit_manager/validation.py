@@ -18,7 +18,19 @@ def validate_email(email):
     email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
 
     if not re.match(email_pattern, email):
-        print("Invalid email format.")
+        raise ValueError("Invalid email format.")
+    
+    db_path = Path("data/user.json")
+
+
+    with open (db_path, "r") as file:
+        data = json.load(file)
+
+    for user in data["users"]:
+        if user["email"] == email:
+            raise ValueError("The email already has an account")
+    
+        
 
 
 #Validate password
@@ -26,7 +38,18 @@ def validate_password(password):
     password_pattern = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$'
 
     if not re.match(password_pattern, password):
-        print("Invalid password format.")   
+        raise ValueError("Invalid password format.")
+    
+
+    db_path = Path("data/user.json")
+
+    with open (db_path, "r") as file:
+        data = json.load(file)
+
+    for user in data["users"]:
+        if user["password"] == password:
+            raise ValueError("Use stronger password.")
+         
 
 
 #Authenticate user
@@ -80,8 +103,9 @@ def validate_category(category):
 
 #validate the barcode
 def validate_barcode(barcode):
-    if not re.match(r'^(\d{8}|\d{13})$', barcode):
+    if not re.fullmatch(r'(\d{8}|\d{13})', barcode):
         raise ValueError("Invalid barcode. Please enter a new code.")
+
 
 #validate url
 def validate_url(url):

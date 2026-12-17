@@ -16,7 +16,7 @@ def get_validated_input(prompt, *validators):
 
 #Admin registration
 def register_admin():
-    print("Please register your account")
+    print("\nPlease register your account")
     while True:
         try:
             email = get_validated_input("Please enter your email: ", validation.validate_email)
@@ -30,7 +30,7 @@ def register_admin():
 
 #Admin login
 def login_admin():
-    print("Please enter your login details")
+    print("\nPlease enter your login details")
 
     while True:
         try:
@@ -46,7 +46,7 @@ def login_admin():
         
 #Add a store
 def add_your_store():
-    print("Please fill in your store details below.")
+    print("\nPlease fill in your store details below.")
 
     name = get_validated_input("Enter your store name: ", validation.validate_input,  validation.store_does_not_exist)
     store_type = get_validated_input("Please enter your store type: ", validation.validate_input, validation.validate_store_type)
@@ -58,7 +58,7 @@ def add_your_store():
 
 #Add product
 def add_your_product(store_name):
-    print("Please fill in the product details below.")
+    print("\nPlease fill in the product details below.")
 
     name = get_validated_input("Please enter the name of the product: ", validation.validate_input)
     brand = get_validated_input("Please enter the product brand: ", validation.validate_input)
@@ -74,13 +74,13 @@ def add_your_product(store_name):
 
 #add a discount
 def add_discount(store_name):
-    print("Choose discount type below.")
+    print("\nChoose discount type below.")
     print("1. Voucher")
     print("2. Coupon")
     disc_choice = input("Enter choice(1 or 2): ")
 
     if disc_choice == "1":
-        print("Fill in voucher details.")
+        print("\nFill in voucher details.")
 
         voucher_code = get_validated_input("Enter voucher code: ", validation.validate_input)
         voucher_value = get_validated_input("Enter discount value: ", validation.validate_input, validation.validate_price)
@@ -91,7 +91,7 @@ def add_discount(store_name):
         utils.add_voucher(store_name, voucher_code, voucher_value, voucher_expiry_date, description, redemption_method)        
     elif disc_choice == "2":
 
-        print("Fill in coupon details.")
+        print("\nFill in coupon details.")
 
         code = get_validated_input("Enter coupon code: ", validation.validate_input)
         value = get_validated_input("Enter discount vale: ", validation.validate_input, validation.validate_price)
@@ -103,26 +103,27 @@ def add_discount(store_name):
 
 #update product
 def update_your_product(store_name):
-    print("Add a discount to the products.")
+    print("\nAdd a discount to the products.")
 
     product_name = get_validated_input("Enter product name: ", validation.validate_input)
+    product_brand = get_validated_input("Enter product brand: ", validation.validate_input)
     new_price = get_validated_input("Enter the new price: ", validation.validate_input, validation.validate_price)
     discount_amount = get_validated_input("Enter discount amount: ", validation.validate_input)
 
-    utils.update_product(store_name, product_name, new_price, discount_amount)
+    utils.update_product(store_name, product_name, product_brand, new_price, discount_amount)
 
 
 #update store
 def update_store():
     
-    store_name = get_validated_input("Enter store name: ", validation.validate_input, validation.store_exists)
+    store_name = get_validated_input("\nEnter store name: ", validation.validate_input, validation.store_exists)
 
     while True:
-        print("Choose what you want to update")
+        print("\nChoose what you want to update")
         print("1. Add a product to your store")
         print("2. Add a discount to your store")
         print("3. Update product")
-        print("4. Exit")
+        print("4. Back")
 
         choice = get_validated_input("Enter  choice(1 - 4): ", validation.validate_input)
         try:
@@ -146,10 +147,10 @@ def update_store():
 #admin menu
 def admin_menu():
     while True:
-        print("Pick an action below")
+        print("\nPick an action below")
         print("1. Add your store")
         print("2. Update your store")
-        print("3. Exit")
+        print("3. Back")
 
         choice = get_validated_input("Enter your choice (1 - 3): ")
 
@@ -167,7 +168,7 @@ def admin_menu():
             print(e)
 
 def browse_store():
-    store = get_validated_input("Enter the store name: ", validation.validate_input, validation.store_exists)
+    store = get_validated_input("\nEnter the store name: ", validation.validate_input, validation.store_exists)
 
     print("1. Store products")
     print("2. Store vouchers")
@@ -189,12 +190,12 @@ def browse_store():
 
 #Customer menu
 def customer_menu():
-    print("Welcome to Pockit, what would you like to do?")
+    print("\nWelcome to Pockit, what would you like to do?")
     print("1. View all stores")
     print("2. View all products")
     print("3. Search for a store")
     print("4. Search for a product")
-    print("5. Exit")
+    print("5. Back")
 
     choice = get_validated_input("Enter your choice (1 - 5): ", validation.validate_input)
 
@@ -222,14 +223,14 @@ def customer_menu():
 def main():
     load_stores_and_products()
     while True:
-            print("Welcome to Pockit! Please choose an option below")
+            print("\nWelcome to Pockit! Please choose an option below")
             print("1. Admin")
             print("2. Customer")
             print("3. Exit")
             answer = input("Enter your choice (1 - 3): ")
 
             if answer == "1":
-                print("1. Register your account.")
+                print("\n1. Register your account.")
                 print("2. Login")
                 response = input("Enter your choice(1 or 2): ")
 
@@ -241,7 +242,7 @@ def main():
                         login_admin()
                         admin_menu()
                     else:
-                        print("Invalid choice. Try again.")
+                        print("\nInvalid choice. Try again.")
                     
                 except ValueError as e:
                     print(e) 
@@ -250,7 +251,7 @@ def main():
                 customer_menu()
 
             elif answer == "3":
-                print("Exiting Pockit. Welcome again")
+                print("\nExiting Pockit. Welcome again")
                 break
 
 if __name__ == "__main__":

@@ -4,7 +4,16 @@
             "name": "Naivas",
             "type": "Supermarket",
             "image_url": "https://example.com",
-            "website": "https://web.com"
+            "website": "https://web.com",
+            "prices": {
+                "6758493021293": {
+                    "price": "80",
+                    "has_discount": false,
+                    "new_price": null,
+                    "discount_amount": 0,
+                    "last_checked": "17-12-2026, 08:26:23"
+                }
+            }
         },
         {
             "name": "Hisense",
@@ -16,34 +25,35 @@
             "name": "Jaza",
             "type": "Supermarket",
             "image_url": "https://jaza.com",
-            "website": "https://jaza.com"
+            "website": "https://jaza.com",
+            "prices": {
+                "6758493021293": {
+                    "price": "90",
+                    "has_discount": true,
+                    "new_price": "80",
+                    "discount_amount": "10",
+                    "last_checked": "17-12-2026, 08:31:46"
+                }
+            }
+        },
+        {
+            "name": "Levi",
+            "type": "Clothing & Fashion Store",
+            "image_url": "https://levi.com",
+            "website": "https://levi.com"
         }
     ],
     "products": [
         {
             "name": "Milk",
-            "brand": "Ilara",
+            "brand": "Tuzo",
             "category": "Food & Groceries",
             "size": "500ml",
-            "barcode": "1234325678769",
-            "image_url": "https://mi.com",
-            "price": "95",
-            "last_checked": "1-03-2026",
+            "barcode": "6758493021293",
+            "image_url": "https://tuzo.com",
             "stores": [
-                "Naivas"
-            ]
-        },
-        {
-            "name": "Yoghurt",
-            "brand": "Brookside",
-            "category": "Food & Groceries",
-            "size": "450g",
-            "barcode": "2637485960948",
-            "image_url": "https://yough.com",
-            "price": "150",
-            "last_checked": "16/12/Y, 13:52:01",
-            "stores": [
-                "Naivas"
+                "Naivas",
+                "Jaza"
             ]
         }
     ],
@@ -54,6 +64,20 @@
             "expiry_date": "12-01-2027",
             "description": "200 off your next purchase",
             "redemption_method": "mobile app"
+        },
+        {
+            "code": "DEN3598",
+            "discount_value": "20",
+            "expiry_date": "12-07-2027",
+            "description": "Get 20% off all denim products",
+            "redemption_method": "online-shop"
+        },
+        {
+            "code": "MILK5678",
+            "discount_value": "30",
+            "expiry_date": "20-12-2027",
+            "description": "Get 30% percent off when you buy milk from any brand",
+            "redemption_method": "Mobile app"
         }
     ],
     "coupons": [

@@ -4,21 +4,17 @@ from datetime import datetime
 #Products Class
 class Product:
     all_products = []
-    def __init__(self, name, brand, category, size, barcode, image_url, price):
+    def __init__(self, name, brand, category, size, barcode, image_url):
         self.name = name
         self.brand = brand
         self.category = category
         self.size = size
         self.__barcode = barcode #Encapsulation for the barcode
         self.image_url = image_url
-        self.price = price
-        self.last_checked = datetime.now().strftime("%d/%m/Y, %H:%M:%S")
-        self.has_discount = False
-        self.new_price = None
-        self.discount_amount = None
         Product.all_products.append(self)
 
         self.stores = [] #To carry all the stores the product
+        
 
         
     
@@ -36,6 +32,18 @@ class Product:
 #Save to db.json
     def save_product(self):
 
+        from data.db_logic import load_data
+
+        data = load_data()
+
+        for existing_product in data["products"]:
+            if existing_product["barcode"] == self.barcode:
+                existing_product["stores"] = [store.name for store in self.stores]
+
+                with open("data/db.json", "w") as file:
+                    import json
+                    json.dump(data, file, indent=4)
+
         new_product = {
             "name": self.name, 
             "brand": self.brand,
@@ -43,8 +51,6 @@ class Product:
             "size": self.size, 
             "barcode": self.barcode,
             "image_url": self.image_url, 
-            "price": self.price, 
-            "last_checked": self.last_checked,
             "stores": [store.name for store in self.stores]
         }
 

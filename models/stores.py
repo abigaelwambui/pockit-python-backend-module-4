@@ -12,6 +12,7 @@ class Store:
         self.image_url = image_url
         self.website = website
         self.products = []
+        self.prices = {}
         Store.all_stores.append(self)
 
     @property
@@ -31,21 +32,23 @@ class Store:
         all_coupons = []
         for coupon in Coupon :
             if coupon.store == self:
-                all_coupons.append(self)
+                all_coupons.append(coupon)
         return all_coupons
     
     def add_coupon(self, coupon):
         coupon.store = self
 
     def add_product(self, product):
-        self.products.append(product)
+        if product not in self.products:
+            self.products.append(product)
 
     def save_store(self):
         new_store = {
             "name": self.name, 
             "type": self.type, 
             "image_url": self.image_url, 
-            "website": self.website
+            "website": self.website,
+            "prices": self.prices
         }
 
         data.db_logic.save_data(new_store, "stores")
